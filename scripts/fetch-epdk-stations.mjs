@@ -36,6 +36,14 @@ function getWithBody(body) {
   });
 }
 
+/** "FULL ELEKTRİKLİ ARAÇLAR ŞARJ AĞI ... A.Ş." → "Full" */
+const STOP = /^(ELEKTRİKLİ|ELEKTRIKLI|ŞARJ|SARJ|ENERJİ|ENERJI|TİCARET|TICARET|SANAYİ|SANAYI|ANONİM|ANONIM|LİMİTED|LIMITED|A\.Ş\.?|LTD\.?|ŞTİ\.?|ARAÇ|ARAÇLAR|İŞLETMECİLİĞİ|HİZMETLERİ|YATIRIM|TEKNOLOJİ|TEKNOLOJİLERİ|MOBİLİTE|ELEKTRİK|PETROL|AKARYAKIT|ÜRÜNLERİ|DAĞITIM|PAZARLAMA|VE|İNŞAAT|OTOMOTİV)$/;
+function shortName(unvan = '') {
+  const words = String(unvan).trim().split(/\s+/);
+  const out = [];
+  for (const w of words) { if (STOP.test(w.toLocaleUpperCase('tr-TR')) && out.length) break; out.push(w); if (out.length === 3) break; }
+  return out.map((w) => w.charAt(0) + w.slice(1).toLocaleLowerCase('tr-TR')).join(' ') || unvan;
+}
 const pick = (o, keys) => { for (const k of keys) if (o?.[k] != null && o[k] !== '') return o[k]; return undefined; };
 const num = (v) => (v == null ? NaN : Number(String(v).replace(',', '.')));
 
@@ -75,9 +83,11 @@ function sockets(v) {
 }
 
 const stations = rows.map((r, i) => {
-  const brandText = String(pick(r, ['marka', 'markaAdi']) ?? '');
+  // Not: EPDK'daki "marka" alanı şarj cihazının üreticisidir, operatör değil. Operatör unvanı esas alınır.
+  if (r.hizmetSekli && r.hizmetSekli !== 'HALKA_ACIK') return null;
   const operator = String(pick(r, ['sarjAgiIsletmecisiUnvan', 'sarjIstasyonuIsletmecisi']) ?? '');
-  const brandId = matchBrand(brandText) ?? matchBrand(operator) ?? matchBrand(pick(r, ['sarjIstasyonuAdi'])) ?? 'diger';
+  const brandText = shortName(operator);
+  const brandId = matchBrand(operator) ?? matchBrand(pick(r, ['sarjIstasyonuAdi'])) ?? 'diger';
   const lat = num(pick(r, ['enlem', 'latitude', 'lat']));
   const lng = num(pick(r, ['boylam', 'longitude', 'lng', 'lon']));
   // Türkiye sınırları dışındaki/hatalı koordinatları ele
@@ -88,7 +98,7 @@ const stations = rows.map((r, i) => {
     id: `epdk-${pick(r, ['sarjIstasyonuNo']) ?? i}`,
     brandId,
     name: String(pick(r, ['sarjIstasyonuAdi']) ?? brandText),
-    city: adres.split(/[\/,]/).map((x) => x.trim()).filter(Boolean).slice(-1)[0] ?? '',
+    city: (() => { const c = adres.split(/[\/,]/).map((x) => x.trim()).filter(Boolean).slice(-1)[0] ?? ''; return c.charAt(0) + c.slice(1).toLocaleLowerCase('tr-TR'); })(),
     lat, lng, ac, dc, maxKw,
   };
   if (brandId === 'diger') st.operator = brandText || operator;
