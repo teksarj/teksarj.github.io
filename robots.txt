@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /stations.json
+Sitemap: https://teksarj.com.tr/sitemap.xml
