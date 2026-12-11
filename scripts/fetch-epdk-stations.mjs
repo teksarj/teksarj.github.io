@@ -112,6 +112,13 @@ const stations = rows.map((r, i) => {
 }).filter(Boolean);
 
 fs.writeFileSync(`${OUT}/stations.json`, JSON.stringify(stations));
+// Kısa ad -> EPDK'daki tam lisans sahibi unvanı ("Ayhan" gibi kısaltmaların kime ait olduğunu göstermek için)
+const fullNames = {};
+rows.forEach((r) => {
+  const operator = String(pick(r, ['sarjAgiIsletmecisiUnvan', 'sarjIstasyonuIsletmecisi']) ?? '').trim();
+  if (operator) fullNames[shortName(operator)] ??= operator;
+});
+fs.writeFileSync(`${OUT}/operators.json`, JSON.stringify(fullNames));
 const byBrand = {};
 stations.forEach((s) => (byBrand[s.brandId] = (byBrand[s.brandId] ?? 0) + 1));
 console.log('stations.json yazıldı:', stations.length, 'istasyon', JSON.stringify(byBrand));
