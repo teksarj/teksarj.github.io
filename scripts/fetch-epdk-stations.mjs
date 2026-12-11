@@ -39,11 +39,16 @@ function getWithBody(body) {
 /** "FULL ELEKTRİKLİ ARAÇLAR ŞARJ AĞI ... A.Ş." → "Full" */
 const STOP = /^(ELEKTRİKLİ|ELEKTRIKLI|ŞARJ|SARJ|ENERJİ|ENERJI|TİCARET|TICARET|SANAYİ|SANAYI|ANONİM|ANONIM|LİMİTED|LIMITED|A\.Ş\.?|LTD\.?|ŞTİ\.?|ARAÇ|ARAÇLAR|İŞLETMECİLİĞİ|HİZMETLERİ|YATIRIM|TEKNOLOJİ|TEKNOLOJİLERİ|MOBİLİTE|ELEKTRİK|PETROL|AKARYAKIT|ÜRÜNLERİ|DAĞITIM|PAZARLAMA|VE|İNŞAAT|OTOMOTİV)$/;
 function shortName(unvan = '') {
-  const words = String(unvan).trim().split(/\s+/);
+  const words = String(unvan).trim().split(/\s+/).filter(Boolean);
   const out = [];
-  for (const w of words) { if (STOP.test(w.toLocaleUpperCase('tr-TR')) && out.length) break; out.push(w); if (out.length === 3) break; }
-  return out.map((w) => w.charAt(0) + w.slice(1).toLocaleLowerCase('tr-TR')).join(' ') || unvan;
+  let i = 0;
+  for (; i < words.length; i++) { if (STOP.test(words[i].toLocaleUpperCase('tr-TR')) && out.length) break; out.push(words[i]); if (out.length === 3) break; }
+  // Tek kelime kalırsa ("AYHAN ENERJİ A.Ş." -> "Ayhan") kişi adı gibi duruyor: sektör kelimesini de ekle ("Ayhan Enerji").
+  if (out.length === 1 && words[i] && SECTOR.test(words[i].toLocaleUpperCase('tr-TR'))) out.push(words[i]);
+  return out.map(cap).join(' ') || unvan;
 }
+const cap = (w) => w.charAt(0) + w.slice(1).toLocaleLowerCase('tr-TR');
+const SECTOR = /^(ŞARJ|SARJ|ENERJİ|ENERJI|ELEKTRİK|ELEKTRIK|PETROL|AKARYAKIT|OTOMOTİV|OTOMOTIV|İNŞAAT|INSAAT)$/;
 const pick = (o, keys) => { for (const k of keys) if (o?.[k] != null && o[k] !== '') return o[k]; return undefined; };
 const num = (v) => (v == null ? NaN : Number(String(v).replace(',', '.')));
 
