@@ -82,6 +82,11 @@ function sockets(v) {
   return { ac, dc, maxKw };
 }
 
+function stationId(no, i) {
+  const digits = String(no ?? '').replace(/\D/g, '');
+  return digits ? `epdk-${digits}` : `epdk-x${i}`;
+}
+
 const stations = rows.map((r, i) => {
   // Not: EPDK'daki "marka" alanı şarj cihazının üreticisidir, operatör değil. Operatör unvanı esas alınır.
   if (r.hizmetSekli && r.hizmetSekli !== 'HALKA_ACIK') return null;
@@ -95,7 +100,8 @@ const stations = rows.map((r, i) => {
   const { ac, dc, maxKw } = sockets(r.soketler);
   const adres = String(pick(r, ['adres']) ?? '');
   const st = {
-    id: `epdk-${pick(r, ['sarjIstasyonuNo']) ?? i}`,
+    // Kimlik yalnızca rakamlardan oluşur: "ŞRJ/7918" içindeki "/" uygulamada sayfa yolunu bozuyordu.
+    id: stationId(pick(r, ['sarjIstasyonuNo']), i),
     brandId,
     name: String(pick(r, ['sarjIstasyonuAdi']) ?? brandText),
     city: (() => { const c = adres.split(/[\/,]/).map((x) => x.trim()).filter(Boolean).slice(-1)[0] ?? ''; return c.charAt(0) + c.slice(1).toLocaleLowerCase('tr-TR'); })(),
