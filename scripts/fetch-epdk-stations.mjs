@@ -43,12 +43,12 @@ function shortName(unvan = '') {
   const out = [];
   let i = 0;
   for (; i < words.length; i++) { if (STOP.test(words[i].toLocaleUpperCase('tr-TR')) && out.length) break; out.push(words[i]); if (out.length === 3) break; }
-  // Tek kelime kalırsa ("AYHAN ENERJİ A.Ş." -> "Ayhan") kişi adı gibi duruyor: sektör kelimesini de ekle ("Ayhan Enerji").
-  if (out.length === 1 && words[i] && SECTOR.test(words[i].toLocaleUpperCase('tr-TR'))) out.push(words[i]);
-  return out.map(cap).join(' ') || unvan;
+  const short = out.map(cap).join(' ') || unvan;
+  return ALIAS[short] ?? short;
 }
 const cap = (w) => w.charAt(0) + w.slice(1).toLocaleLowerCase('tr-TR');
-const SECTOR = /^(ŞARJ|SARJ|ENERJİ|ENERJI|ELEKTRİK|ELEKTRIK|PETROL|AKARYAKIT|OTOMOTİV|OTOMOTIV|İNŞAAT|INSAAT)$/;
+// Kısa adı kişi adına benzeyenler: firma adının ikinci kelimesiyle gösterilir (kişi adı göstermiyoruz).
+const ALIAS = { Ayhan: 'Ayhan Teknoloji' };
 const pick = (o, keys) => { for (const k of keys) if (o?.[k] != null && o[k] !== '') return o[k]; return undefined; };
 const num = (v) => (v == null ? NaN : Number(String(v).replace(',', '.')));
 
