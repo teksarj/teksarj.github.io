@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Şarj istasyonu · TEKŞARJ</title>
+<meta name="description" content="TEKŞARJ ile paylaşılan şarj istasyonu: konum, operatör, güç ve yol tarifi.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#17142B">
+<meta property="og:title" content="Şarj istasyonu · TEKŞARJ">
+<meta property="og:description" content="Tüm şarj istasyonları tek haritada. Ücretsiz.">
+<meta property="og:image" content="https://teksarj.com.tr/assets/img/og-teksarj.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+  @font-face { font-family: Outfit; src: url(/assets/fonts/outfit-latin.woff2) format('woff2'); font-display: swap; }
+  * { box-sizing: border-box }
+  body { margin: 0; font-family: Outfit, system-ui, sans-serif; background: #17142B; color: #fff; min-height: 100vh; display: flex; flex-direction: column; align-items: center; }
+  main { width: 100%; max-width: 460px; padding: 28px 20px 40px; }
+  .logo { display: block; margin-bottom: 28px }
+  .kart { background: #fff; color: #17142B; border-radius: 20px; padding: 22px; }
+  .op { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: #5E5A75; font-size: 15px }
+  .nokta { width: 10px; height: 10px; border-radius: 50%; background: #5B3DF5 }
+  h1 { font-size: 24px; line-height: 1.25; margin: 10px 0 6px }
+  .sehir { color: #5E5A75; margin: 0 0 16px }
+  .ozet { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px }
+  .ozet span { background: #F5F3FF; color: #4A2FD6; font-weight: 700; padding: 6px 12px; border-radius: 14px; font-size: 14px }
+  a.btn { display: block; text-align: center; text-decoration: none; font-weight: 800; font-size: 17px; padding: 15px; border-radius: 14px; margin-top: 10px }
+  .ana { background: #5B3DF5; color: #fff }
+  .iki { background: #F5F3FF; color: #4A2FD6 }
+  .not { color: #C9C4E0; font-size: 14px; text-align: center; margin-top: 18px; line-height: 1.5 }
+  .not a { color: #2FD69A }
+  .yok { text-align: center; color: #5E5A75 }
+</style>
+</head>
+<body>
+<main>
+  <a class="logo" href="/"><img src="/assets/img/teksarj-logo-koyu-zemin.svg" alt="TEKŞARJ" width="120" height="33"></a>
+  <div class="kart" id="kart"><p class="yok" id="durum">İstasyon yükleniyor…</p></div>
+  <p class="not" id="not">TEKŞARJ: Tek app, tek kayıt, tüm şarj uygulamaları. Türkiye'deki tüm şarj istasyonları tek haritada, ücretsiz. <a href="/">Uygulamayı tanı</a></p>
+</main>
+<script>
+(function () {
+  var en = !/^tr/i.test(navigator.language || 'tr');
+  var T = function (tr, e) { return en ? e : tr; };
+  var id = new URLSearchParams(location.search).get('id') || '';
+  var kart = document.getElementById('kart');
+  var durum = document.getElementById('durum');
+  if (!/^[\w-]{1,40}$/.test(id)) { durum.textContent = T('İstasyon bulunamadı.', 'Station not found.'); return; }
+  fetch('/stations.json').then(function (r) { return r.json(); }).then(function (list) {
+    var s = list.find(function (x) { return x.id === id; });
+    if (!s) { durum.textContent = T('Bu istasyon artık listede yok.', 'This station is no longer listed.'); return; }
+    kart.innerHTML = '';
+    var el = function (tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+    var op = el('div', 'op'); op.appendChild(el('span', 'nokta')); op.appendChild(el('span', null, s.operator || s.brandId.toUpperCase()));
+    kart.appendChild(op);
+    kart.appendChild(el('h1', null, s.name));
+    kart.appendChild(el('p', 'sehir', s.city));
+    var oz = el('div', 'ozet');
+    oz.appendChild(el('span', null, T(s.maxKw + " kW'a kadar", 'Up to ' + s.maxKw + ' kW')));
+    if (s.dc > 0) oz.appendChild(el('span', null, s.dc + ' DC'));
+    if (s.ac > 0) oz.appendChild(el('span', null, s.ac + ' AC'));
+    kart.appendChild(oz);
+    var a1 = el('a', 'btn ana', T("TEKŞARJ'da aç", 'Open in TEKŞARJ')); a1.href = 'teksarj://station/' + encodeURIComponent(s.id);
+    var a2 = el('a', 'btn iki', T('Yol tarifi', 'Directions')); a2.href = 'https://www.google.com/maps/dir/?api=1&destination=' + s.lat + ',' + s.lng; a2.target = '_blank'; a2.rel = 'noopener';
+    kart.appendChild(a1); kart.appendChild(a2);
+    document.title = s.name + ' · TEKŞARJ';
+  }).catch(function () { durum.textContent = T('Bağlantı hatası, sayfayı yenile.', 'Connection error, please reload.'); });
+})();
+</script>
+</body>
+</html>

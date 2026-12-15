@@ -1,0 +1,63 @@
+{
+ "updatedAt": "2026-10-04",
+ "brands": {
+  "zes": {
+   "ac": 10.99,
+   "dc": 12.99,
+   "note": "Yüksek güçlü DC: 16,49 TL"
+  },
+  "esarj": {
+   "ac": 9.9,
+   "dc": 13.5
+  },
+  "trugo": {
+   "ac": 9.95,
+   "dc": 14.98
+  },
+  "voltrun": {
+   "ac": 9.9,
+   "dc": 12.9
+  },
+  "beefull": {
+   "ac": 9.9,
+   "dc": 13.99
+  },
+  "sharz": {
+   "ac": null,
+   "dc": null
+  },
+  "tesla": {
+   "ac": null,
+   "dc": 13,
+   "note": "Tesla sahipleri: 10,40 TL. Tesla dışı araçlar seçili istasyonlarda."
+  },
+  "astor": {
+   "ac": 9.89,
+   "dc": 13.99
+  },
+  "wat": {
+   "ac": 10.99,
+   "dc": 14.49
+  },
+  "otopriz": {
+   "ac": 9.9,
+   "dc": 13.9
+  },
+  "aksa": {
+   "ac": 10.9,
+   "dc": 13.99
+  },
+  "poepower": {
+   "ac": 8.99,
+   "dc": 11.99
+  },
+  "shell": {
+   "ac": 11.99,
+   "dc": 15.99
+  },
+  "5sarj": {
+   "ac": 8.99,
+   "dc": 15.99
+  }
+ }
+}

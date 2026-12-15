@@ -1,0 +1,31 @@
+{
+ "items": [
+  {
+   "id": "2026-12-yenilikler",
+   "date": "2026-12-15",
+   "tag": "Yenilik",
+   "title": "Yeni: arama, istasyon paylaşma, gelişmiş filtre",
+   "body": "İstasyonları ad, operatör ya da şehirle arayabilir, bir istasyonu arkadaşına link olarak gönderebilirsin. Haritada güç ve fiyata göre filtreleyip fiyatları pinlerin üzerinde görebilirsin. Araç modelini seçince yolculuk planı her durak için şarj süresi ve tahmini tutarı da gösteriyor.",
+   "title_en": "New: search, station sharing, advanced filters",
+   "body_en": "Search stations by name, operator or city and share a station as a link. Filter the map by power and price and see prices on the pins. Pick your car model and the trip planner shows charging time and estimated cost for each stop."
+  },
+  {
+   "id": "2026-12-fiyat-bildirimi",
+   "date": "2026-12-15",
+   "tag": "Yenilik",
+   "title": "Tarife değişince haber verelim",
+   "body": "Fiyatlar ekranında bir markanın yanındaki zile dokun. O markanın kWh fiyatı değiştiğinde uygulamayı açtığında sana söyleriz.",
+   "title_en": "Get told when a tariff changes",
+   "body_en": "Tap the bell next to a brand on the Prices screen. When its kWh price changes, we tell you the next time you open the app."
+  },
+  {
+   "id": "2026-03-yonetmelik",
+   "date": "2026-03-23",
+   "tag": "Sektör",
+   "title": "Yönetmelik: fiyat ve soket durumu gerçek zamanlı paylaşılacak",
+   "body": "23 Mart 2026 tarihli Şarj Hizmeti Yönetmeliği değişikliği, şarj fiyatlarının dijital kanallarda ve istasyon/soket durumunun gerçek zamanlı paylaşılmasını zorunlu kıldı, roaming'i de resmen tanımladı. Operatörler bu veriyi açtıkça TEKŞARJ'da da göstereceğiz.",
+   "title_en": "Regulation: prices and socket status to be shared in real time",
+   "body_en": "The 23 March 2026 amendment to Turkey's Charging Service Regulation requires real-time sharing of charging prices and station/socket status and formally defines roaming. We will show this data in TEKŞARJ as operators open it."
+  }
+ ]
+}
